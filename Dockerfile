@@ -5,10 +5,10 @@ COPY backend/pom.xml .
 COPY backend/src ./src
 RUN mvn package -DskipTests
 
-# Stage 2: Production JRE Image
-FROM eclipse-temurin:21-jre-alpine
+# Stage 2: Production JRE Image (Debian/Ubuntu for full TLS/SSL CA cert compatibility with Mongo Atlas)
+FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 ENV PORT=8080
 EXPOSE 8080
 COPY --from=builder /app/target/leaddesk-backend-1.0.0.jar app.jar
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Djdk.tls.client.protocols=TLSv1.2,TLSv1.3", "-jar", "app.jar"]
