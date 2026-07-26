@@ -6,6 +6,8 @@ services:
     dockerfilePath: backend/Dockerfile
     dockerContext: backend
     envVars:
+      - key: PORT
+        value: 8080
       - key: SPRING_DATA_MONGODB_URI
         value: mongodb+srv://22x01a05d1_db_user:5jlu2LSFeZiDiVFN@cluster0.00c7iyi.mongodb.net/leadDesk?retryWrites=true&w=majority
 
