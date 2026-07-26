@@ -1,0 +1,17 @@
+services:
+  # Backend Spring Boot Service
+  - type: web
+    name: leaddesk-backend
+    env: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    envVars:
+      - key: SPRING_DATA_MONGODB_URI
+        value: mongodb+srv://22x01a05d1_db_user:5jlu2LSFeZiDiVFN@cluster0.00c7iyi.mongodb.net/leadDesk?retryWrites=true&w=majority
+
+  # Frontend React Static Site
+  - type: web
+    name: leaddesk-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
